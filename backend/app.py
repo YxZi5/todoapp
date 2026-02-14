@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
+from auth.jwt_hander import create_access_token, verify_token
 import sqlite3
 import json
 

@@ -300,7 +300,8 @@ body {
     justify-content: center;
     margin-bottom: 2rem;
     width: 100%;
-    /*margin-top: 100px;*/
+    margin-top: auto;
+    margin-bottom: auto;
 }
 
 .auth-btn {
@@ -332,6 +333,10 @@ body {
 .register-btn {
     background: linear-gradient(135deg, var(--secondary), #059669);
     color: white;
+}
+
+.auth-forms {
+    /*padding-bottom: 1rem;*/
 }
 
 .auth-form {

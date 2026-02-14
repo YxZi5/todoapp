@@ -1,4 +1,4 @@
-#!/home/michal/Desktop/app/backend/venv/bin/python3
+#!/mnt/f/WEB/todoapp/backend/venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys
