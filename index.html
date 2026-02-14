@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>AI Based ToDo List Manager</title>
+	<link rel="stylesheet" type="text/css" href="static/style.css">
+</head>
+<body>
+	<div class="container">
+			
+			<header class="header">
+
+				<h1>TaskMaster Pro</h1>
+				<p>Zorganizuj swoje zadania w nowoczesnym stylu</p>
+
+			</header>
+
+			<div class="features">
+				<div class="feature">
+					<i class="fas fa-bolt"></i>
+					<h3>Szybkie dodawanie</h3>
+					<p>Dodawaj zadania w kilka sekund</p>
+				</div>
+				<div class="feature">
+					<i class="fas fa-sync-alt"></i>
+					<h3>Synchronizacja</h3>
+					<p>Dostęp do zadań z każdego urządzenia</p>
+				</div>
+				<div class="feature">
+					<i class="fas fa-shield-alt"></i>
+					<h3>Bezpieczeństwo</h3>
+					<p>Twoje dane są chronione</p>
+				</div>
+			</div>
+
+			<div class="auth-container" id="authContainer">
+				
+				<div class="auth-buttons">
+					<button class="auth-btn login-btn" id="showLoginBtn">Log In</button>
+					<button class="auth-btn register-btn" id="showRegisterBtn">Register</button>
+				</div>
+
+				<div class="auth-forms">
+					
+					<!-- Login Form -->
+					<form class="auth-form login-form" id="loginForm" style="display: none;">
+						<h3>Log In</h3>
+						<input type="text" placeholder="Username" id="loginUsername" required>
+            <input type="password" placeholder="Password" id="loginPassword" required>
+            <button type="submit">Zaloguj</button>
+            <button type="button" class="cancel-btn" id="cancelLogin">Anuluj</button>
+					</form>
+
+					<!-- Register Form -->
+					<form class="auth-form register-form" id="registerForm" style="display: none;">
+						<h3>Register</h3>
+						<input type="text" placeholder="Email" id="registerEmail" required>
+						<input type="text" placeholder="Username" id="registerUsername" required>
+            <input type="password" placeholder="Password" id="registerPassword" required>
+            <button type="submit">Zarejestruj</button>
+            <button type="button" class="cancel-btn" id="cancelRegister">Anuluj</button>
+					</form>
+
+				</div>
+
+			</div>
+
+			<main style="display: none;" id="mainContent">
+				
+				<form class="todo-form" id="todoForm">
+					
+					<div class="form-group">
+
+						<input type="text" class="todo-input" id="todoInput" placeholder="Wpisz nowe zadanie..." autocomplete="off" required>
+
+						<button type="submit" class="add-btn">
+							<i class="fas fa-plus-circle">Dodaj zadanie</i>
+						</button>
+
+					</div>
+
+				</form>
+
+
+				<section class="todo-list">
+					
+					<div class="todo-list-header">
+						<h2>Twoje zadania</h2>
+						<div class="counter" id="counter">0 zadań</div>
+					</div>
+
+					<div class="empty-state" id="emptyState">
+						<i class="fas fa-clipboard-list"></i>
+						<p>Brak zadań. Dodaj nowe zadanie, aby zacząć!</p>
+					</div>
+
+					<ul id="todos-container"></ul>
+				</section>
+
+			</main>
+
+			<footer class="auth-footer">
+				<p>Dołącz do tysięcy zadowolonych użytkowników</p>
+				<p>Licence Agreement | Privacy | Security | Give feedback | Cobrowse</p>
+				<p>&copy; 2026 SecSoft Inc. All right reserved.</p>
+			</footer>
+
+	</div>
+
+	<script src="app.js"></script>
+</body>
+</html>
