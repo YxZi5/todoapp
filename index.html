@@ -14,6 +14,13 @@
 				<h1>TaskMaster Pro</h1>
 				<p>Zorganizuj swoje zadania w nowoczesnym stylu</p>
 
+				<div class="header-user">
+
+					<span id="userGreeting" class="user-greeting"></span>
+					<button class="logout-btn" id="logoutBtn" style="display: none;">Wyloguj</button>
+					
+				</div>
+
 			</header>
 
 			<div class="features">
@@ -48,6 +55,7 @@
 						<h3>Log In</h3>
 						<input type="text" placeholder="Username" id="loginUsername" required>
             <input type="password" placeholder="Password" id="loginPassword" required>
+            <div class="error-message" id="loginError" style="display: none;"></div>
             <button type="submit">Zaloguj</button>
             <button type="button" class="cancel-btn" id="cancelLogin">Anuluj</button>
 					</form>
@@ -58,6 +66,7 @@
 						<input type="text" placeholder="Email" id="registerEmail" required>
 						<input type="text" placeholder="Username" id="registerUsername" required>
             <input type="password" placeholder="Password" id="registerPassword" required>
+            <div class="error-message" id="registerError" style="display: none;"></div>
             <button type="submit">Zarejestruj</button>
             <button type="button" class="cancel-btn" id="cancelRegister">Anuluj</button>
 					</form>

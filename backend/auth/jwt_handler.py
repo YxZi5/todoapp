@@ -32,4 +32,4 @@ def verify_token(token: str):
 
 
 # print(create_access_token("michal55", "michal@gmail.com"))
-print(verify_token("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtaWNoYWw1NSIsImVtYWlsIjoibWljaGFsQGdtYWlsLmNvbSJ9.OLqyq3hLbdxvO4Zh00EYS9HCzR8uWPZlXJ02PvJraf0"))
+# print(verify_token("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtaWNoYWw1NSIsImVtYWlsIjoibWljaGFsQGdtYWlsLmNvbSJ9.OLqyq3hLbdxvO4Zh00EYS9HCzR8uWPZlXJ02PvJraf0"))

@@ -230,7 +230,8 @@ async def register(userData: UserRegister):
 			"message": "User registered successfully",
 			"access_token": TokenJWT
 		}
-
+	except HTTPException:
+		raise
 	except Exception as e:
 		conn.rollback()
 		raise HTTPException(status_code=500, detail=str(e))

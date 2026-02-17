@@ -1,4 +1,35 @@
 import { fetchTodos, addTodoAPI, updateTodoStatus, deleteTodoAPI } from './api.js';
+import { LoginUserAPI, RegisterUserAPI } from './api.js';
+
+const AppState = {
+	logged_in: false,
+	// logged_as: null,
+
+	updateView() {
+		const authContainer = document.getElementById('authContainer');
+		const mainContent = document.getElementById('mainContent');
+		// const userGreeting = document.getElementById('userGreeting');
+
+		if (this.logged_in) {
+			authContainer.style.display = 'none';
+			mainContent.style.display = 'block';
+
+			// if (userGreeting) {
+			// 	userGreeting.textContent = `Zalogowano jako: ${this.logged_as}`;
+			// }
+		}
+		else {
+			authContainer.style.display = 'block';
+			mainContent.style.display = 'none';
+		}
+	},
+
+	SetLoggedIn(status, username = null) {
+		this.logged_in = status;
+		// this.logged_as = username;
+		this.updateView();
+	}
+};
 
 document.addEventListener('DOMContentLoaded', async () => {
 	// object references
@@ -18,8 +49,75 @@ document.addEventListener('DOMContentLoaded', async () => {
 	let cancelLogin = document.getElementById('cancelLogin');
 	let cancelRegister = document.getElementById('cancelRegister');
 
-	authContainer.style.display = 'block';
-	mainContent.style.display = 'none';
+	const token = localStorage.getItem('authorization_token');
+	let todos = [];
+
+	if (token) {
+		try {
+			todos = await fetchTodos(token);
+			AppState.SetLoggedIn(true);
+			renderTodos();
+		}
+		catch (error) {
+			localStorage.removeItem('authorization_token');
+			AppState.SetLoggedIn(false);
+		}
+	}
+	else {
+		AppState.SetLoggedIn(false);
+	}
+
+		// obsługa logowania
+	loginForm.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		let username = document.getElementById('loginUsername').value;
+		let password = document.getElementById('loginPassword').value;
+
+		let loginError = document.getElementById('loginError');
+
+		let result = await LoginUserAPI(username, password);
+
+		if (result.success) {
+			loginError.style.display = 'none';
+			AppState.SetLoggedIn(true);
+			todos = await fetchTodos(localStorage.getItem('authorization_token'));
+			renderTodos();
+			loginForm.reset();
+		}
+		else {
+			loginError.textContent = result.error;
+			loginError.style.display = 'block';
+		}
+	});
+
+	// obsługa rejestracji
+	registerForm.addEventListener('submit', async (e) => {
+		e.preventDefault();
+
+		let username = document.getElementById('registerUsername').value;
+		let email = document.getElementById('registerEmail').value;
+		let password = document.getElementById('registerPassword').value;
+
+		let registerError = document.getElementById('registerError');
+
+		let result = await RegisterUserAPI(username, email, password);
+
+		if (result.success) {
+			registerError.style.display = 'none';
+			AppState.SetLoggedIn(true);
+			todos = await fetchTodos(localStorage.getItem('authorization_token'));
+			renderTodos();
+			registerForm.reset();
+		}
+		else {
+			registerError.textContent = result.error;
+			registerError.style.display = 'block';
+
+			setTimeout(() => {
+				registerError.style.display = 'none';
+			}, 5000);
+		}
+	});
 
 	// displaying forms
 	showLoginBtn.addEventListener('click', () => {
@@ -27,6 +125,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 		registerForm.style.display = 'none';
 		showLoginBtn.style.display = 'none';
 		showRegisterBtn.style.display = 'none';
+
+		loginForm.classList.remove('auth-form');
+		void loginForm.offsetWidth;
+		loginForm.classList.add('auth-form');
 	});
 
 	showRegisterBtn.addEventListener('click', () => {
@@ -34,6 +136,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 		loginForm.style.display = 'none';
 		showLoginBtn.style.display = 'none';
 		showRegisterBtn.style.display = 'none';
+
+		registerForm.classList.remove('auth-form');
+		void registerForm.offsetWidth;
+		registerForm.classList.add('auth-form');
 	});
 
 	cancelLogin.addEventListener('click', () => {
@@ -48,8 +154,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 		showRegisterBtn.style.display = 'block';
 	});
 
-	let todos = await fetchTodos();
+	// let todos = await fetchTodos();
 	// let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
 
 	function updateCounter() {
 		let NumOftodos = todos.length;
@@ -76,7 +183,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 		let liElement = document.createElement('li');
 		liElement.className = 'todo-item';
 		liElement.dataset.index = index;
-		liElement.dataset.id = todo.id
+		liElement.dataset.id = todo.id;
 
 		liElement.innerHTML = `
 			<input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
@@ -88,13 +195,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 		let checkbox = liElement.querySelector('.todo-checkbox');
 		checkbox.addEventListener('change', async () => {
-			await updateTodoStatus(liElement.dataset.id, !todo.completed)
+			await updateTodoStatus(liElement.dataset.id, !todo.completed, localStorage.getItem('authorization_token'));
 		});
 
 		let deleteBtn = liElement.querySelector('.delete-btn');
 		deleteBtn.addEventListener('click', async () => {
-			await deleteTodoAPI(liElement.dataset.id)
-			todos = await fetchTodos();
+			await deleteTodoAPI(liElement.dataset.id, localStorage.getItem('authorization_token'))
+			todos = await fetchTodos(localStorage.getItem('authorization_token'));
 			renderTodos();
 		});
 
@@ -115,21 +222,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 	todoForm.addEventListener('submit', async (event) => {
 		// ten blok instrukcji wykonuje sie w momencie nacisniecia buttona oraz jezeli w formularzu znajdowal sie jakis tekst
+		console.log('Formularz wyslany');
 		
 		event.preventDefault();
 		
 		let taskText = todoInput.value.trim();
 
 		if (taskText) {
-		// 	todos.unshift({
-		// 		'text': taskText,
-		// 		'completed': false,
-		// 		'createdAt': new Date().toISOString()
-		// });
-			let result = await addTodoAPI(taskText);
+			let result = await addTodoAPI(taskText, localStorage.getItem('authorization_token'));
 
 			if (result) {
-				todos = await fetchTodos();
+				todos = await fetchTodos(localStorage.getItem('authorization_token'));
 				renderTodos();
 				
 				todoInput.value = '';
@@ -138,7 +241,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 		}
 	});
 
-	renderTodos();
+	// renderTodos();
 
 	// header animation
 	let header = document.querySelector('.header h1');
